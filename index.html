@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Joyride — a paid-media studio for brands that refuse to be boring</title>
+<meta name="description" content="Joyride is a creative paid-media studio running Google, Meta and TikTok ads for brands tired of beige performance marketing." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ───────── BASE ───────── */
+:root{
+  --paper:#F1EBDC;
+  --paper-2:#E8DFC9;
+  --ink:#111110;
+  --ink-soft:#3A3833;
+  --tomato:#FF4F2B;
+  --lime:#D4F255;
+  --cobalt:#2742FF;
+  --pink:#FF77B7;
+  --cream:#FAF6EC;
+  --serif:"Fraunces", "Times New Roman", serif;
+  --sans:"Geist","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --hand:"Caveat",cursive;
+  --maxw:1400px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  position:relative;
+}
+/* paper grain */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='0.55'/></svg>");
+  mix-blend-mode:multiply;
+  opacity:.55;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.display{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:.92}
+.italic{font-style:italic;font-variation-settings:"SOFT" 100,"opsz" 144}
+::selection{background:var(--lime);color:var(--ink)}
+
+/* ───────── NAV ───────── */
+nav.top{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(8px);
+  background:color-mix(in srgb, var(--paper) 78%, transparent);
+  border-bottom:1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:500;font-size:22px;letter-spacing:-.02em}
+.brand .dot{width:11px;height:11px;background:var(--tomato);border-radius:50%;display:inline-block;animation:blink 2.4s infinite}
+@keyframes blink{0%,72%,100%{opacity:1}80%,92%{opacity:.25}}
+.navlinks{display:flex;gap:34px;font-size:14px}
+.navlinks a{position:relative;padding:4px 0}
+.navlinks a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.navlinks a:hover::after{transform:scaleX(1)}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:var(--paper);
+  padding:11px 18px;border-radius:999px;
+  font-size:13px;letter-spacing:.02em;
+  transition:transform .25s ease, background .25s ease;
+}
+.cta-btn:hover{transform:translateY(-2px);background:var(--tomato)}
+.cta-btn .arrow{display:inline-block;transition:transform .25s ease}
+.cta-btn:hover .arrow{transform:translate(2px,-2px) rotate(-8deg)}
+@media (max-width:760px){.navlinks{display:none}}
+
+/* ───────── HERO ───────── */
+section.hero{padding:60px 0 40px;position:relative}
+.hero h1{font-size:clamp(56px, 11vw, 188px);}
+.hero h1 .row{display:block;position:relative}
+.hero h1 .swash{font-family:var(--serif);font-style:italic;font-variation-settings:"SOFT" 100,"opsz" 144,"wght" 400;color:var(--tomato)}
+.hero h1 .underline{position:relative;display:inline-block}
+.hero h1 .underline::after{
+  content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.14em;
+  background:var(--lime);z-index:-1;border-radius:6px;
+  transform:skewX(-6deg);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:end;margin-top:50px;
+}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}}
+.hero-lede{
+  font-family:var(--serif);font-size:clamp(20px,2.1vw,26px);line-height:1.35;
+  max-width:520px;color:var(--ink-soft);font-weight:300;
+}
+.hero-lede em{font-style:italic;color:var(--ink)}
+.hero-meta{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.hero-meta .row-mono{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--ink-soft);display:flex;gap:18px;flex-wrap:wrap}
+.hero-meta .row-mono span b{color:var(--ink);font-weight:500}
+
+/* floating sticker */
+.sticker{
+  position:absolute;
+  right:6%;top:30px;
+  width:148px;height:148px;
+  display:grid;place-items:center;
+  animation:spin 18s linear infinite;
+  z-index:3;
+}
+.sticker svg{width:100%;height:100%}
+.sticker .mid{
+  position:absolute;
+  font-family:var(--serif);font-style:italic;
+  font-size:22px;line-height:1;text-align:center;
+  color:var(--ink);
+}
+.sticker .mid small{display:block;font-family:var(--mono);font-style:normal;font-size:9px;letter-spacing:.2em;margin-top:6px;color:var(--tomato)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.sticker{position:relative;right:auto;top:auto;margin:0 0 20px auto}}
+
+/* marquee */
+.tape{
+  margin-top:60px;
+  background:var(--ink);color:var(--cream);
+  overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  transform:rotate(-1.2deg);
+  width:108%;margin-left:-4%;
+}
+.tape .track{display:flex;gap:48px;padding:18px 0;white-space:nowrap;animation:scroll 32s linear infinite;font-family:var(--serif);font-size:34px;font-style:italic}
+.tape .track span{display:inline-flex;align-items:center;gap:48px}
+.tape .track .star{color:var(--lime);font-size:24px;font-style:normal}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ───────── SHARED SECTION ───────── */
+section{padding:120px 0;position:relative}
+.section-head{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:end;margin-bottom:60px}
+.section-head .num{font-family:var(--mono);font-size:13px;color:var(--tomato);letter-spacing:.05em}
+.section-head h2{font-family:var(--serif);font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.02em;font-weight:400}
+.section-head h2 em{font-style:italic;color:var(--ink-soft);font-variation-settings:"SOFT" 100,"opsz" 144}
+
+/* ───────── MANIFESTO ───────── */
+#manifesto .body{
+  display:grid;grid-template-columns:1.3fr 1fr;gap:80px;align-items:start;
+}
+@media(max-width:900px){#manifesto .body{grid-template-columns:1fr;gap:40px}}
+.manifesto-text{font-family:var(--serif);font-size:clamp(24px,2.6vw,36px);line-height:1.25;font-weight:300}
+.manifesto-text em{font-style:italic;color:var(--tomato)}
+.manifesto-text .scratch{position:relative;display:inline-block}
+.manifesto-text .scratch::before{
+  content:"";position:absolute;left:-4px;right:-4px;top:48%;height:6px;background:var(--lime);transform:rotate(-2deg);
+}
+.manifesto-text .scratch span{position:relative}
+.manifesto-side{
+  border-left:1px dashed var(--ink-soft);padding-left:32px;font-size:15px;color:var(--ink-soft);
+}
+.manifesto-side .hand{font-family:var(--hand);color:var(--cobalt);font-size:30px;line-height:1.1;margin-bottom:12px;display:block;transform:rotate(-2deg)}
+
+/* ───────── SERVICES ───────── */
+#services{background:var(--cream);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+@media(max-width:900px){.svc-grid{grid-template-columns:1fr}}
+.svc{
+  padding:40px 32px 36px;
+  border-right:1px solid var(--ink);
+  position:relative;
+  background:var(--cream);
+  transition:background .35s ease, transform .35s ease;
+  min-height:520px;display:flex;flex-direction:column;
+}
+.svc:last-child{border-right:none}
+@media(max-width:900px){
+  .svc{border-right:none;border-bottom:1px solid var(--ink)}
+  .svc:last-child{border-bottom:none}
+}
+.svc:hover{background:var(--paper)}
+.svc .ico{height:140px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:24px}
+.svc .ico svg{height:100%;width:auto}
+.svc h3{font-family:var(--serif);font-size:38px;font-weight:400;letter-spacing:-.01em;margin-bottom:6px}
+.svc h3 em{font-style:italic;color:var(--tomato)}
+.svc .tag{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:18px}
+.svc p{font-size:15.5px;color:var(--ink-soft);margin-bottom:22px;line-height:1.55}
+.svc ul{list-style:none;margin-top:auto;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-top:18px}
+.svc ul li{display:flex;justify-content:space-between;padding:7px 0;font-size:13.5px;border-bottom:1px dotted color-mix(in srgb,var(--ink) 22%,transparent)}
+.svc ul li:last-child{border-bottom:none}
+.svc ul li b{font-weight:500}
+.svc ul li span{font-family:var(--mono);font-size:11.5px;color:var(--tomato)}
+
+/* ───────── METHOD ───────── */
+#method .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ink);border:1px solid var(--ink)}
+@media(max-width:900px){#method .steps{grid-template-columns:1fr}}
+.step{background:var(--paper);padding:32px 26px 36px;position:relative;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s ease}
+.step:hover{background:var(--lime)}
+.step .n{font-family:var(--serif);font-size:96px;line-height:.8;font-style:italic;font-variation-settings:"SOFT" 100;color:var(--tomato)}
+.step h4{font-family:var(--serif);font-size:24px;font-weight:500;margin-top:18px;margin-bottom:8px}
+.step p{font-size:14px;color:var(--ink-soft);line-height:1.5}
+.step .dur{position:absolute;top:18px;right:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-soft)}
+
+/* ───────── WORK ───────── */
+#work{padding-bottom:80px}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:900px){.work-grid{grid-template-columns:1fr}}
+.case{
+  border:1px solid var(--ink);
+  background:var(--cream);
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease;
+}
+.case:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:14px 14px 0 var(--ink)}
+.case .cover{aspect-ratio:5/3;position:relative;overflow:hidden;border-bottom:1px solid var(--ink)}
+.case .meta{padding:24px 26px 28px;display:flex;flex-direction:column;gap:14px}
+.case .meta .row1{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.case .meta h3{font-family:var(--serif);font-size:30px;line-height:1.05;font-weight:400}
+.case .meta h3 em{font-style:italic;color:var(--tomato)}
+.case .stats{display:flex;gap:24px;border-top:1px dashed var(--ink-soft);padding-top:14px;margin-top:6px}
+.case .stats div b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;line-height:1;color:var(--cobalt)}
+.case .stats div span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);display:block;margin-top:6px}
+
+/* one wide case */
+.case.wide{grid-column:1/-1}
+.case.wide .cover{aspect-ratio:18/7}
+
+/* ───────── TESTIMONIALS ───────── */
+#kind{background:var(--ink);color:var(--cream);border-top:1px solid var(--ink)}
+#kind .section-head h2{color:var(--cream)}
+#kind .section-head .num{color:var(--lime)}
+#kind .section-head h2 em{color:color-mix(in srgb,var(--cream) 60%,transparent)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+.quote{
+  background:color-mix(in srgb,var(--cream) 6%,transparent);
+  border:1px solid color-mix(in srgb,var(--cream) 18%,transparent);
+  padding:30px 28px;border-radius:14px;
+  position:relative;
+  display:flex;flex-direction:column;gap:18px;
+  transition:transform .4s ease;
+}
+.quote:hover{transform:translateY(-4px)}
+.quote .qm{font-family:var(--serif);font-style:italic;font-size:78px;line-height:.6;color:var(--tomato);position:absolute;top:18px;right:22px;opacity:.55}
+.quote p{font-family:var(--serif);font-size:21px;font-weight:300;line-height:1.35;letter-spacing:-.005em}
+.quote p em{font-style:italic;color:var(--lime)}
+.quote .who{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--cream) 14%,transparent)}
+.quote .who .av{width:42px;height:42px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;font-family:var(--serif);font-weight:500;color:var(--ink)}
+.quote .who .info b{display:block;font-family:var(--sans);font-size:14px;color:var(--cream);font-weight:500}
+.quote .who .info span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:color-mix(in srgb,var(--cream) 60%,transparent);margin-top:2px}
+
+/* ───────── LOGOS ───────── */
+#friends{padding:60px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper-2);overflow:hidden}
+.friends-lab{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);text-align:center;margin-bottom:28px}
+.logo-track{display:flex;gap:80px;align-items:center;animation:scroll 40s linear infinite;white-space:nowrap;font-family:var(--serif);font-size:34px}
+.logo-track .logo{display:inline-flex;align-items:center;gap:16px;opacity:.85}
+.logo-track .logo .b{width:14px;height:14px;background:var(--ink);display:inline-block;border-radius:3px}
+.logo-track .logo .c{width:14px;height:14px;background:var(--tomato);border-radius:50%}
+.logo-track .logo .t{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--cobalt);display:inline-block}
+
+/* ───────── CTA ───────── */
+#cta{background:var(--lime);border-bottom:1px solid var(--ink);position:relative;overflow:hidden;padding:140px 0}
+#cta::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 30%, color-mix(in srgb,var(--tomato) 22%,transparent), transparent 55%),
+             radial-gradient(circle at 15% 80%, color-mix(in srgb,var(--cobalt) 18%,transparent), transparent 50%);
+}
+.cta-inner{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:end}
+@media(max-width:900px){.cta-inner{grid-template-columns:1fr}}
+.cta-inner h2{font-family:var(--serif);font-size:clamp(56px,9vw,140px);line-height:.9;letter-spacing:-.025em;font-weight:400}
+.cta-inner h2 em{font-style:italic;color:var(--tomato);font-variation-settings:"SOFT" 100,"opsz" 144}
+.cta-form{display:flex;flex-direction:column;gap:14px;background:var(--paper);border:1px solid var(--ink);border-radius:14px;padding:22px}
+.cta-form label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.cta-form .row{display:flex;gap:10px}
+.cta-form input,.cta-form select{
+  flex:1;background:transparent;border:none;border-bottom:1px solid var(--ink);
+  padding:10px 4px;font-family:var(--sans);font-size:15px;color:var(--ink);outline:none;
+}
+.cta-form input::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent)}
+.cta-form button{
+  margin-top:8px;
+  background:var(--ink);color:var(--cream);
+  border:none;padding:14px 18px;border-radius:999px;
+  font-family:var(--sans);font-size:14px;letter-spacing:.02em;cursor:pointer;
+  display:inline-flex;align-items:center;gap:10px;justify-content:center;
+  transition:background .3s ease, transform .3s ease;
+}
+.cta-form button:hover{background:var(--tomato);transform:translateY(-2px)}
+
+/* ───────── FOOTER ───────── */
+footer{background:var(--ink);color:var(--cream);padding:80px 0 30px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;align-items:start}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
+.foot-brand{font-family:var(--serif);font-size:clamp(60px,9vw,128px);line-height:.85;letter-spacing:-.02em}
+.foot-brand em{font-style:italic;color:var(--tomato)}
+.foot-col h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--cream) 55%,transparent);margin-bottom:14px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.foot-col a{font-size:14.5px;border-bottom:1px solid transparent;transition:border-color .3s}
+.foot-col a:hover{border-color:var(--cream)}
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid color-mix(in srgb,var(--cream) 18%,transparent);
+  margin-top:60px;padding-top:24px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
+  color:color-mix(in srgb,var(--cream) 65%,transparent);flex-wrap:wrap;gap:14px;
+}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top">
+  <div class="wrap">
+    <a href="#" class="brand"><span class="dot"></span>Joyride<sup style="font-family:var(--mono);font-size:9px;letter-spacing:.1em;margin-left:4px;color:var(--ink-soft);top:-1.2em">/STUDIO</sup></a>
+    <div class="navlinks">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#services">Services</a>
+      <a href="#method">Method</a>
+      <a href="#work">Work</a>
+      <a href="#kind">Kind words</a>
+    </div>
+    <a href="#cta" class="cta-btn">Start a project <span class="arrow">↗</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <!-- sticker -->
+    <div class="sticker" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <path id="circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="#FF4F2B"/>
+        <circle cx="100" cy="100" r="62" fill="#F1EBDC"/>
+        <text font-family="JetBrains Mono" font-size="13.5" letter-spacing="3" fill="#111110">
+          <textPath href="#circle" startOffset="0">★ PERFORMANCE CREATIVE ★ SINCE 2019 ★ PERFORMANCE CREATIVE ★ SINCE 2019 </textPath>
+        </text>
+      </svg>
+      <div class="mid">new<br/><em style="font-style:italic">work</em><small>BOOKING Q3</small></div>
+    </div>
+
+    <div class="eyebrow reveal">A paid-media studio · est. 2019 · Brooklyn / Lisbon</div>
+
+    <h1 class="display reveal d1" style="margin-top:22px">
+      <span class="row">We turn ad</span>
+      <span class="row">budgets into <span class="swash italic">joy&shy;rides</span><span style="color:var(--tomato)">.</span></span>
+      <span class="row" style="font-size:.62em;color:var(--ink-soft);font-style:italic;font-variation-settings:'SOFT' 100,'opsz' 144">Not <span class="underline">spreadsheets</span>.</span>
+    </h1>
+
+    <div class="hero-grid">
+      <p class="hero-lede reveal d2">
+        Joyride is a small, opinionated studio running <em>Google, Meta and TikTok</em> ads for consumer brands that refuse to look like everyone else. We make the creative, we buy the media, we obsess over the numbers — and we send you screenshots when something pops.
+      </p>
+      <div class="hero-meta reveal d3">
+        <div class="row-mono">
+          <span><b>$240M+</b> tracked revenue</span>
+          <span><b>1.2B</b> impressions shipped</span>
+        </div>
+        <div class="row-mono">
+          <span><b>24h</b> first response</span>
+          <span><b>17</b> brands · <b>6</b> categories</span>
+        </div>
+        <a href="#cta" class="cta-btn" style="margin-top:6px">Pitch us a brand <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tape" aria-hidden="true">
+    <div class="track">
+      <span>Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span></span>
+      <span>Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span> Hook · Beat · Buy <span class="star">✦</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">01 / Manifesto</div>
+      <h2>Performance marketing<br/>has a <em>taste problem.</em></h2>
+    </div>
+    <div class="body">
+      <div class="manifesto-text reveal d1">
+        Most growth agencies will sell you the same dashboard, the same boring carousel and the same <span class="scratch"><span>"learnings"</span></span> deck every Monday. We don't. We treat every ad like a piece of culture — a tiny film, a small joke, a strong opinion — and we let the algorithm sort the rest. The result: lower CPMs, higher saves, and a brand people actually <em>screenshot</em>.
+      </div>
+      <aside class="manifesto-side reveal d2">
+        <span class="hand">— it's just ads,<br/>but make them good.</span>
+        We're a senior-only team of 8: media buyers, motion designers, copywriters, and one strategist who used to work the door at a Berlin nightclub. We take on four brands a quarter. That's it.
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">02 / Services</div>
+      <h2>Three channels.<br/>One <em>obsessive</em> team.</h2>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0">
+    <div class="svc-grid">
+
+      <article class="svc reveal d1">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 160 140">
+            <rect x="6" y="22" width="148" height="96" rx="8" fill="#F1EBDC" stroke="#111110" stroke-width="2"/>
+            <rect x="6" y="22" width="148" height="20" rx="8" fill="#111110"/>
+            <circle cx="18" cy="32" r="3" fill="#FF4F2B"/><circle cx="28" cy="32" r="3" fill="#D4F255"/><circle cx="38" cy="32" r="3" fill="#FAF6EC"/>
+            <rect x="20" y="56" width="60" height="9" rx="4" fill="#2742FF"/>
+            <rect x="20" y="72" width="120" height="6" rx="3" fill="#111110" opacity=".75"/>
+            <rect x="20" y="84" width="100" height="6" rx="3" fill="#111110" opacity=".45"/>
+            <rect x="20" y="96" width="50" height="14" rx="7" fill="#D4F255" stroke="#111110" stroke-width="1.5"/>
+            <text x="26" y="106" font-family="JetBrains Mono" font-size="8" fill="#111110" font-weight="600">Ad · Sponsored</text>
+          </svg>
+        </div>
+        <div class="tag">CH 01 · Search & Shopping</div>
+        <h3>Google <em>Ads</em></h3>
+        <p>Search, Performance Max, Shopping, YouTube. We rebuild the account from the SKU up, then feed it creative that's worth a click — not just keywords stuffed into a sentence.</p>
+        <ul>
+          <li><b>Brand & non-brand search</b><span>weekly</span></li>
+          <li><b>PMax with creative governance</b><span>biweekly</span></li>
+          <li><b>Shopping feed surgery</b><span>monthly</span></li>
+          <li><b>YouTube hooks & cutdowns</b><span>per launch</span></li>
+        </ul>
+      </article>
+
+      <article class="svc reveal d2">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 160 140">
+            <rect x="18" y="14" width="124" height="118" rx="14" fill="#F1EBDC" stroke="#111110" stroke-width="2"/>
+            <circle cx="38" cy="34" r="9" fill="#FF77B7" stroke="#111110" stroke-width="1.5"/>
+            <rect x="52" y="28" width="50" height="6" rx="3" fill="#111110"/>
+            <rect x="52" y="38" width="34" height="5" rx="2.5" fill="#111110" opacity=".5"/>
+            <rect x="28" y="52" width="104" height="56" rx="6" fill="#2742FF"/>
+            <path d="M70 70 l24 14 l-24 14 z" fill="#FAF6EC"/>
+            <rect x="28" y="114" width="22" height="8" rx="4" fill="#FF4F2B"/>
+            <rect x="56" y="114" width="22" height="8" rx="4" fill="#111110" opacity=".4"/>
+            <rect x="84" y="114" width="22" height="8" rx="4" fill="#111110" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="tag">CH 02 · Social & Video</div>
+        <h3>Meta <em>Ads</em></h3>
+        <p>Instagram and Facebook, run like a creative agency that happens to know media-buying. We ship 30+ original concepts a month and kill anything that doesn't earn its place.</p>
+        <ul>
+          <li><b>Creative testing framework</b><span>weekly</span></li>
+          <li><b>Static, motion, UGC, lo-fi</b><span>30+/mo</span></li>
+          <li><b>Catalog & DPA tuning</b><span>biweekly</span></li>
+          <li><b>Whitelisting & partnerships</b><span>ongoing</span></li>
+        </ul>
+      </article>
+
+      <article class="svc reveal d3">
+        <div class="ico" aria-hidden="true">
+          <svg viewBox="0 0 160 140">
+            <rect x="34" y="10" width="92" height="120" rx="14" fill="#111110"/>
+            <rect x="40" y="16" width="80" height="108" rx="10" fill="#F1EBDC"/>
+            <circle cx="80" cy="60" r="22" fill="none" stroke="#FF4F2B" stroke-width="3"/>
+            <circle cx="80" cy="60" r="22" fill="none" stroke="#2DE3FF" stroke-width="3" transform="translate(3 0)" opacity=".7"/>
+            <path d="M86 50 v22 a8 8 0 1 1 -8 -8" fill="none" stroke="#111110" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="50" y="92" width="60" height="6" rx="3" fill="#111110" opacity=".7"/>
+            <rect x="50" y="102" width="40" height="6" rx="3" fill="#111110" opacity=".4"/>
+            <circle cx="116" cy="108" r="5" fill="#D4F255" stroke="#111110" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="tag">CH 03 · Short-form & culture</div>
+        <h3>TikTok <em>Ads</em></h3>
+        <p>Spark Ads, TopView, Branded Mission and a Rolodex of 200+ creators who can shoot something that doesn't look like an ad. We script, we ship, we hop on trends without cringing.</p>
+        <ul>
+          <li><b>Creator strategy & casting</b><span>monthly</span></li>
+          <li><b>Spark Ads + paid amplification</b><span>weekly</span></li>
+          <li><b>Trend monitoring & briefs</b><span>daily</span></li>
+          <li><b>Hook-rate optimization</b><span>per asset</span></li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">03 / Method</div>
+      <h2>The Joyride <em>method</em>—<br/>four weeks, no fluff.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal d1">
+        <div>
+          <div class="n">01</div>
+          <h4>Dig</h4>
+          <p>We audit the account, the funnel, the comments section and your three favorite competitors. You get a 12-page diagnostic and a hit list.</p>
+        </div>
+        <div class="dur">WEEK 01</div>
+      </div>
+      <div class="step reveal d2">
+        <div>
+          <div class="n">02</div>
+          <h4>Bet</h4>
+          <p>We pick three big creative hypotheses — a hook, a format, a feeling — and write briefs short enough to fit on an index card.</p>
+        </div>
+        <div class="dur">WEEK 02</div>
+      </div>
+      <div class="step reveal d3">
+        <div>
+          <div class="n">03</div>
+          <h4>Ship</h4>
+          <p>Motion, static and UGC produced in-house. First batch live within 10 days. We push, we read the room, we kill the losers.</p>
+        </div>
+        <div class="dur">WEEK 03</div>
+      </div>
+      <div class="step reveal d4">
+        <div>
+          <div class="n">04</div>
+          <h4>Compound</h4>
+          <p>Weekly creative reviews, monthly media calls, quarterly strategy off-sites. Nothing is set and forget. Ever.</p>
+        </div>
+        <div class="dur">ONGOING</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">04 / Selected work</div>
+      <h2>Receipts.<br/><em>The kind with metrics.</em></h2>
+    </div>
+    <div class="work-grid">
+
+      <article class="case wide reveal">
+        <div class="cover" style="background:linear-gradient(135deg,#FF4F2B 0%,#FF77B7 100%);">
+          <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+            <defs><pattern id="dots1" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#F1EBDC" opacity=".55"/></pattern></defs>
+            <rect width="800" height="320" fill="url(#dots1)"/>
+            <g font-family="Fraunces" fill="#F1EBDC">
+              <text x="48" y="120" font-size="110" font-style="italic" font-weight="500">Mott &amp;</text>
+              <text x="48" y="220" font-size="110" font-style="italic" font-weight="500">Marigold</text>
+            </g>
+            <g transform="translate(540,60)">
+              <rect width="220" height="220" rx="18" fill="#111110"/>
+              <text x="22" y="60" font-family="JetBrains Mono" font-size="11" fill="#D4F255" letter-spacing="2">ROAS · 90D</text>
+              <text x="22" y="140" font-family="Fraunces" font-size="92" font-style="italic" fill="#F1EBDC">7.4×</text>
+              <text x="22" y="170" font-family="JetBrains Mono" font-size="10" fill="#F1EBDC" opacity=".7">FROM 2.1× BASELINE</text>
+              <line x1="22" y1="186" x2="198" y2="186" stroke="#F1EBDC" opacity=".25"/>
+              <text x="22" y="206" font-family="JetBrains Mono" font-size="10" fill="#FF4F2B">↓ 38% CAC</text>
+            </g>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="row1"><span>Mott &amp; Marigold · skincare</span><span>2024 — present</span></div>
+          <h3>Turned a DTC skincare line into a <em>category-defining</em> brand on Meta &amp; TikTok in a single quarter.</h3>
+          <div class="stats">
+            <div><b>7.4×</b><span>blended ROAS · 90d</span></div>
+            <div><b>−38%</b><span>CAC vs. prior</span></div>
+            <div><b>42M</b><span>impressions shipped</span></div>
+            <div><b>184</b><span>creative variants tested</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case reveal d1">
+        <div class="cover" style="background:#2742FF">
+          <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+            <circle cx="120" cy="100" r="80" fill="#D4F255"/>
+            <circle cx="460" cy="260" r="120" fill="#FF4F2B"/>
+            <text x="40" y="200" font-family="Fraunces" font-size="80" font-style="italic" fill="#F1EBDC" font-weight="500">Pulpa</text>
+            <text x="40" y="260" font-family="Fraunces" font-size="80" font-style="italic" fill="#F1EBDC" font-weight="500">Sodas</text>
+            <text x="40" y="310" font-family="JetBrains Mono" font-size="11" fill="#F1EBDC" letter-spacing="3" opacity=".75">DTC · BEVERAGE · LAUNCH</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="row1"><span>Pulpa Sodas · launch</span><span>Q1 2025</span></div>
+          <h3>A six-week TikTok launch that <em>sold out</em> three SKUs before the first paid Meta dollar landed.</h3>
+          <div class="stats">
+            <div><b>3</b><span>SKUs sold out</span></div>
+            <div><b>11M</b><span>organic views earned</span></div>
+            <div><b>$0.07</b><span>per video view</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case reveal d2">
+        <div class="cover" style="background:#111110">
+          <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+            <g stroke="#F1EBDC" stroke-width="1" opacity=".18">
+              <line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="120" x2="600" y2="120"/>
+              <line x1="0" y1="180" x2="600" y2="180"/><line x1="0" y1="240" x2="600" y2="240"/>
+              <line x1="0" y1="300" x2="600" y2="300"/>
+            </g>
+            <polyline points="20,260 100,240 180,210 260,160 340,180 420,110 500,90 580,40" stroke="#D4F255" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <polyline points="20,290 100,300 180,260 260,250 340,220 420,200 500,170 580,140" stroke="#FF77B7" stroke-width="3" fill="none" opacity=".75"/>
+            <text x="32" y="50" font-family="JetBrains Mono" font-size="11" fill="#D4F255" letter-spacing="2">REVENUE · GOOGLE ADS · 6M</text>
+            <text x="32" y="340" font-family="Fraunces" font-size="40" font-style="italic" fill="#F1EBDC">Northbound Outdoor</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="row1"><span>Northbound · outdoor gear</span><span>2023 — present</span></div>
+          <h3>Rebuilt Google Ads from scratch and <em>3.2×'d</em> annual revenue without touching the offer.</h3>
+          <div class="stats">
+            <div><b>3.2×</b><span>YoY revenue</span></div>
+            <div><b>5.9×</b><span>blended ROAS</span></div>
+            <div><b>−24%</b><span>CPC vs. prior</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="kind">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="num">05 / Kind words</div>
+      <h2>Founders who <em>didn't have to say this</em>—<br/>but did.</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal d1">
+        <div class="qm">”</div>
+        <p>Joyride is the first agency that didn't make me want to <em>cancel the call</em>. They shipped 40 ads in our first month and three of them are still our best performers a year later.</p>
+        <figcaption class="who">
+          <div class="av">MR</div>
+          <div class="info"><b>Maya Rofé</b><span>Founder · Mott &amp; Marigold</span></div>
+        </figcaption>
+      </figure>
+      <figure class="quote reveal d2">
+        <div class="qm">”</div>
+        <p>We came in skeptical of "creative-led media buying" and left with a <em>sold-out launch</em> and a queue of creators DMing us. They get culture.</p>
+        <figcaption class="who">
+          <div class="av" style="background:#D4F255">DC</div>
+          <div class="info"><b>Diego Carrasco</b><span>Co-founder · Pulpa Sodas</span></div>
+        </figcaption>
+      </figure>
+      <figure class="quote reveal d3">
+        <div class="qm">”</div>
+        <p>I've worked with five performance agencies. Joyride is the only one that treats Google Ads like a <em>craft</em>, not a checklist. We renewed before our first contract ended.</p>
+        <figcaption class="who">
+          <div class="av" style="background:#FF77B7">SP</div>
+          <div class="info"><b>Sarah Pellegrini</b><span>CMO · Northbound Outdoor</span></div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO WALL -->
+<section id="friends">
+  <div class="wrap">
+    <div class="friends-lab">In good company · a few of the brands we ride with</div>
+  </div>
+  <div class="logo-track">
+    <div class="logo"><span class="b"></span> Mott &amp; Marigold</div>
+    <div class="logo"><span class="c"></span> <em style="font-style:italic">Pulpa</em></div>
+    <div class="logo"><span class="t"></span> Northbound</div>
+    <div class="logo"><span class="b"></span> Halfmoon Coffee</div>
+    <div class="logo"><span class="c"></span> <em style="font-style:italic">Civita</em></div>
+    <div class="logo"><span class="t"></span> Field Notes Lab</div>
+    <div class="logo"><span class="b"></span> Atelier Sage</div>
+    <div class="logo"><span class="c"></span> <em style="font-style:italic">Hightide</em></div>
+    <!-- duplicate for seamless loop -->
+    <div class="logo"><span class="b"></span> Mott &amp; Marigold</div>
+    <div class="logo"><span class="c"></span> <em style="font-style:italic">Pulpa</em></div>
+    <div class="logo"><span class="t"></span> Northbound</div>
+    <div class="logo"><span class="b"></span> Halfmoon Coffee</div>
+    <div class="logo"><span class="c"></span> <em style="font-style:italic">Civita</em></div>
+    <div class="logo"><span class="t"></span> Field Notes Lab</div>
+    <div class="logo"><span class="b"></span> Atelier Sage</div>
+    <div class="logo"><span class="c"></span> <em style="font-style:italic">Hightide</em></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="wrap cta-inner">
+    <div class="reveal">
+      <div class="eyebrow" style="margin-bottom:18px">06 / Let's go</div>
+      <h2>Let's make<br/>some <em>noise</em><span style="color:var(--ink)">.</span></h2>
+      <p style="font-family:var(--serif);font-size:22px;max-width:520px;margin-top:22px;font-weight:300;color:var(--ink-soft)">
+        Four spots open for Q3. Tell us about your brand — we read every form ourselves and reply within 24 hours, usually with a Loom.
+      </p>
+    </div>
+    <form class="cta-form reveal d2">
+      <label>Your name</label>
+      <input type="text" placeholder="Maya, Diego, Sarah…" required />
+      <label style="margin-top:8px">Work email</label>
+      <input type="email" placeholder="you@brand.com" required />
+      <label style="margin-top:8px">Monthly ad budget</label>
+      <div class="row">
+        <select>
+          <option>Under $25k</option>
+          <option selected>$25k — $100k</option>
+          <option>$100k — $500k</option>
+          <option>$500k+</option>
+        </select>
+      </div>
+      <label style="margin-top:8px">What are you trying to fix?</label>
+      <input type="text" placeholder="Boring ads, flat ROAS, no creators…" />
+      <button type="submit">Send it to Joyride <span>↗</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><em>Joyride</em>/Studio<span style="color:var(--tomato)">.</span></div>
+      <div class="foot-col">
+        <h5>Studio</h5>
+        <ul>
+          <li><a href="#manifesto">Manifesto</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="#work">Selected work</a></li>
+          <li><a href="#kind">Kind words</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Google Ads</a></li>
+          <li><a href="#services">Meta Ads</a></li>
+          <li><a href="#services">TikTok Ads</a></li>
+          <li><a href="#services">Creative production</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Hello</h5>
+        <ul>
+          <li><a href="#cta"><span class="__cf_email__" data-cfemail="26484351664c495f544f424308555253424f49">[email&#160;protected]</span></a></li>
+          <li><a href="#cta"><span class="__cf_email__" data-cfemail="18686a7d6b6b587277616a717c7d366b6c6d7c7177">[email&#160;protected]</span></a></li>
+          <li><a href="#">Brooklyn, NY</a></li>
+          <li><a href="#">Lisbon, PT</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Joyride Studio LLC · All rights, mostly reserved.</span>
+      <span>Made on a slow Wednesday with too much coffee ☕</span>
+    </div>
+  </div>
+</footer>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* simple scroll reveal */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* simple form submit toast */
+document.addEventListener('submit',(e)=>{
+  if(e.target.matches('.cta-form')){
+    e.preventDefault();
+    const b = e.target.querySelector('button');
+    const orig = b.innerHTML;
+    b.innerHTML = '✓ On its way — we’ll be in touch';
+    b.style.background = '#2742FF';
+    setTimeout(()=>{ b.innerHTML = orig; b.style.background=''; e.target.reset(); }, 3200);
+  }
+});
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"75124c326cb447fe934cde04713ae013","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
